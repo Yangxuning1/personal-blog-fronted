@@ -7,7 +7,7 @@
         </div>
 
         <!-- 文章列表 -->
-        <div class="card-grid">
+        <div class="card-grid card-grid--3">
             <ArticleCard v-for="a in filtered" :key="a.id" :article="a" />
         </div>
     </div>

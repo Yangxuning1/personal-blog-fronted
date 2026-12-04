@@ -8,7 +8,7 @@
                 <h1 class="hero-title">记录成长 · 分享思考</h1>
                 <p class="hero-sub">一个面向写作者与读者的内容平台</p>
                 <RouterLink to="/category" class="hero-btn">
-                    <span>阅读文章</span>
+                    <span>开始写作</span>
                     <span class="hero-arrow">→</span>
                 </RouterLink>
             </div>
