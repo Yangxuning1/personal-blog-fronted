@@ -95,7 +95,7 @@
                 </div>
             </header>
             <!-- 内容区域-->
-            <main class="content">
+            <main ref="contentRef" class="content">
                 <RouterView />
             </main>
         </div>
@@ -105,7 +105,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { ref, nextTick } from 'vue';
 import { useRoute } from 'vue-router';
 import { watch } from 'vue';
 
@@ -118,6 +118,29 @@ import { watch } from 'vue';
     watch(() => route.path, () => {
         isMenuOpen.value = false
     })
+
+    // 监测页面滚动位置
+    const contentRef = ref<HTMLElement | null>(null)
+    const positions = new Map<string, number>()
+
+    watch(
+        () => route.fullPath,
+        (to, from) => {
+            // 离开前，记住上一页的滚动位置
+            if (from && contentRef.value) {
+                positions.set(from, contentRef.value.scrollTop)
+            }
+
+            // 进入新页后，恢复它的位置（没有记录就是 0）
+            nextTick(() => {
+                 requestAnimationFrame(() => {
+                    if (contentRef.value) {
+                        contentRef.value.scrollTop = positions.get(to) ?? 0
+                    }
+                })
+            })
+        }
+    )
 </script>
 
 <style scoped>
